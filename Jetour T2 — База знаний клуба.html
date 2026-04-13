@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jetour T2 — База знаний клуба</title>
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --ink: #000000;
+    --gold: #D4C084;
+    --neon: #A2FF00;
+    --silver: #D2D2D2;
+    --bg: #050505;
+    --bg-soft: #0B0B0B;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface2: rgba(255, 255, 255, 0.08);
+    --surface3: rgba(255, 255, 255, 0.12);
+    --border: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(162, 255, 0, 0.45);
+    --accent: var(--neon);
+    --accent2: var(--gold);
+    --text: var(--paper);
+    --text-muted: rgba(210, 210, 210, 0.72);
+    --text-dim: rgba(210, 210, 210, 0.9);
+    --green: var(--neon);
+    --blue: var(--gold);
+    --purple: var(--silver);
+    --danger: #ff6464;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    --glow: 0 0 0 1px rgba(162, 255, 0, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      linear-gradient(180deg, #050505 0%, #090909 100%);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 35%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    display: none;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    margin: 24px 24px 0;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 30px 30px 0 0;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-main {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1 1 700px;
+    min-width: 0;
+  }
+
+  .hero-logo {
+    width: clamp(96px, 12vw, 142px);
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    padding: 16px;
+    background:
+      rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(162, 255, 0, 0.22);
+    box-shadow: none;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .hero-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: none;
+  }
+
+  .hero-logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .logo-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .logo-eyebrow {
+    font-family: 'Arial Black', Inter, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Arial Black', Inter, system-ui, sans-serif;
+    font-size: clamp(34px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--text);
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    text-shadow: none;
+  }
+
+  h1 span {
+    color: var(--accent);
+    text-shadow: none;
+  }
+
+  .hero-subtitle {
+    max-width: 760px;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .hero-sign {
+    display: block;
+    margin-top: 8px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .header-meta {
+    min-width: min(100%, 310px);
+    padding: 22px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    box-shadow: var(--glow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .meta-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+  }
+
+  .header-meta strong {
+    color: var(--text);
+    display: block;
+    font-size: clamp(52px, 7vw, 72px);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+
+  /* SEARCH */
+  .search-wrap {
+    position: relative;
+    z-index: 10;
+    margin: 0 24px;
+    padding: 20px 32px 24px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .search-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 24px 18px 58px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: none;
+  }
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    pointer-events: none;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: calc(100vh - 240px);
+    margin: 0 24px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 30px 30px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.02);
+    box-shadow: var(--shadow);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    border-right: 1px solid var(--border);
+    padding: 22px 16px;
+    position: sticky;
+    top: 24px;
+    height: fit-content;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: rgba(255,255,255,0.015);
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    text-decoration: none;
+    margin-bottom: 8px;
+  }
+
+  .sidebar-item:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: rgba(255,255,255,0.08);
+    transform: translateX(2px);
+  }
+
+  .sidebar-item.active {
+    color: var(--text);
+    border-color: rgba(162,255,0,0.28);
+    background: linear-gradient(90deg, rgba(162,255,0,0.12), rgba(255,255,255,0.04));
+    box-shadow: none;
+  }
+
+  .sidebar-item .icon { font-size: 16px; flex-shrink: 0; }
+  .sidebar-count {
+    margin-left: auto;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  /* CONTENT */
+  .content { padding: 32px; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 64px;
+    scroll-margin-top: 30px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 18px 18px 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+
+  .section-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .section-badge {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--gold);
+    background: rgba(212, 192, 132, 0.08);
+    border: 1px solid rgba(212, 192, 132, 0.22);
+    padding: 6px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* CARDS GRID */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+  .card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-height: 162px;
+    box-shadow: none;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--card-color, var(--accent));
+    opacity: 0.92;
+  }
+
+  .card::after {
+    display: none;
+  }
+
+  .card:hover {
+    border-color: color-mix(in srgb, var(--card-color, var(--accent)) 45%, rgba(255,255,255,0.16));
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+  }
+
+  .card-type {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--card-color, var(--accent));
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-type::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--card-color, var(--accent));
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .tag {
+    font-size: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+    padding: 4px 9px;
+    color: var(--text-muted);
+  }
+
+  .tag.warn { border-color: rgba(212,192,132,0.28); color: var(--gold); background: rgba(212,192,132,0.08); }
+  .tag.ok { border-color: rgba(162,255,0,0.28); color: var(--green); background: rgba(162,255,0,0.09); }
+
+  /* TEXT CARDS (instructions inline) */
+  .card.text-card { cursor: default; }
+  .card.text-card:hover { transform: translateY(-2px); }
+
+  .instruction-steps {
+    list-style: none;
+    counter-reset: steps;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .instruction-steps li {
+    counter-increment: steps;
+    display: block;
+    position: relative;
+    padding-left: 30px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .instruction-steps li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--gold);
+  }
+
+  /* EXPAND TOGGLE */
+  .expand-btn {
+    list-style: none;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text-dim);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-top: 4px;
+    transition: all 0.2s;
+  }
+
+  .expand-btn::-webkit-details-marker { display: none; }
+  .expand-btn::marker { content: ''; }
+
+  .expand-btn:hover {
+    border-color: rgba(162,255,0,0.32);
+    color: var(--accent);
+    box-shadow: none;
+  }
+
+  .details-block {
+    margin-top: 4px;
+  }
+
+  .details-block[open] > .expand-btn {
+    color: var(--accent);
+    border-color: rgba(162,255,0,0.32);
+  }
+
+  .expandable {
+    margin-top: 8px;
+  }
+
+  /* expandable скрыт по умолчанию (для JS-fallback) */
+  :not(details[open]) > .expandable {
+    display: none;
+  }
+  details[open] > .expandable {
+    display: block;
+  }
+
+  .inline-code {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--paper);
+  }
+
+  .inline-link-btn {
+    font-size: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid rgba(212,192,132,0.28);
+    padding: 6px 11px;
+    border-radius: 999px;
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(212,192,132,0.08);
+    transition: all 0.2s;
+  }
+
+  .inline-link-btn:hover {
+    color: var(--paper);
+    border-color: rgba(162,255,0,0.3);
+    background: rgba(162,255,0,0.1);
+    box-shadow: none;
+  }
+
+  .inline-link-btn.neon {
+    color: var(--neon);
+    border-color: rgba(162,255,0,0.28);
+    background: rgba(162,255,0,0.08);
+  }
+
+  .note-accent { color: var(--gold); }
+
+  .info-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:12px;
+    font-size:12px;
+  }
+
+  .info-tile {
+    background: rgba(255,255,255,0.06);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px;
+    box-shadow: none;
+  }
+
+  /* HIDDEN for search */
+  .card.hidden, .section.section-hidden { display: none; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 10;
+    margin: 18px 24px 24px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: rgba(255,255,255,0.03);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  footer strong { color: var(--accent); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+
+  @media (max-width: 960px) {
+    header, .search-wrap, .main, footer { margin-left: 16px; margin-right: 16px; }
+    header { padding: 24px; }
+    .search-wrap { padding: 18px 24px 22px; }
+    .main { grid-template-columns: 1fr; }
+    .sidebar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      position: relative;
+      top: 0;
+      max-height: none;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-item { margin-bottom: 0; }
+  }
+
+  @media (max-width: 768px) {
+    header {
+      padding: 20px;
+      border-radius: 24px 24px 0 0;
+    }
+    .hero-main { align-items: flex-start; }
+    .search-wrap { padding: 14px 20px 18px; }
+    .search-icon { left: 38px; }
+    .main { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .content { padding: 20px; }
+    .section-header {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .section-badge { margin-left: 0; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-main">
+    <div class="hero-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132.40180938168123 139.96363575040004" aria-label="Лого клуба Jetour T2" role="img">
+        <g>
+          <path fill="#A2FF00" d="M 31.862 139.952 C 28.393 139.828 26.544 139.4 24.043 138.141 C 21.635 136.928 20 135.453 9.905 125.388 C 3.882 119.381 3.294 118.682 1.868 115.811 C 0.842 113.747 0.568 112.887 0.253 110.73 C 0 109.002 -0.006 108.078 0.036 73.277 L 0.078 37.582 L 0.376 36.283 C 0.973 33.678 1.972 31.418 3.473 29.272 C 3.921 28.63 6.234 26.198 9.964 22.445 C 16.405 15.968 20.758 11.802 21.967 10.961 C 23.788 9.693 26.439 8.576 28.555 8.185 C 29.202 8.067 29.804 7.896 29.896 7.809 C 29.99 7.718 30.114 7.028 30.183 6.192 C 30.317 4.591 30.527 3.87 31.136 2.92 C 32.002 1.572 33.267 0.702 34.917 0.322 C 35.934 0.088 37.323 0.077 66.39 0.077 L 96.785 0.077 L 97.774 0.387 C 100.572 1.266 102.298 3.561 102.303 6.412 C 102.304 7.667 102.434 7.785 104.369 8.318 C 107.863 9.279 108.694 9.641 110.707 11.082 C 111.69 11.784 123.429 23.223 126.249 26.225 C 127.311 27.355 128.541 28.759 128.983 29.346 C 130.433 31.266 131.766 34.269 132.109 36.382 C 132.363 37.947 132.442 48.663 132.394 75.438 C 132.343 103.405 132.24 111.266 131.91 112.457 C 131.355 114.463 130.142 116.877 128.703 118.842 C 127.755 120.137 112.464 135.449 111.044 136.511 C 109.541 137.635 107.924 138.479 106.129 139.076 C 103.111 140.081 106.163 140.005 68.318 140.024 C 49.669 140.033 33.276 139.998 31.862 139.952 M 99.945 134.501 C 102.284 134.404 102.835 134.339 103.838 134.041 C 105.266 133.618 106.522 132.996 107.612 132.176 C 108.787 131.293 123.731 116.373 124.48 115.335 C 125.933 113.323 126.482 111.699 126.684 108.816 C 126.771 107.559 126.801 94.848 126.77 72.307 C 126.717 33.119 126.844 37.018 125.541 34.387 C 124.847 32.981 124.687 32.769 122.698 30.663 C 121.539 29.434 117.78 25.641 114.345 22.235 C 107.733 15.685 107.071 15.118 105.049 14.277 C 103.777 13.749 102.466 13.44 102.397 13.651 C 102.369 13.737 102.32 17.128 102.289 21.188 C 102.223 29.211 102.202 29.453 101.452 30.664 C 101.259 30.975 99.688 32.642 97.96 34.367 C 95.398 36.926 94.679 37.57 94.061 37.859 L 93.303 38.213 L 68.664 38.206 C 42.679 38.199 38.774 38.141 37.892 37.745 C 37.555 37.595 36.247 36.382 34.198 34.322 C 31.282 31.39 30.984 31.047 30.541 30.116 L 30.058 29.101 L 30.018 21.337 L 29.979 13.573 L 29.353 13.649 C 27.713 13.849 26.137 14.608 24.298 16.084 C 23.072 17.068 11.625 28.35 9.259 30.905 C 7.793 32.488 7.501 32.884 6.899 34.096 C 5.615 36.684 5.638 36.541 5.518 43.065 C 5.378 50.688 5.379 104.11 5.519 107.655 C 5.645 110.867 5.906 112.047 6.866 113.745 C 7.662 115.153 8.228 115.855 10.546 118.304 C 13.415 121.336 23.751 131.424 24.733 132.148 C 26.337 133.333 27.724 133.886 30.185 134.322 C 31.434 134.544 33.517 134.559 64.37 134.561 C 82.435 134.562 98.446 134.512 99.945 134.501 M 92.714 32.386 C 93.398 31.932 95.874 29.484 96.367 28.779 L 96.756 28.223 L 96.756 17.092 L 96.756 5.965 L 96.395 5.728 C 96.054 5.504 94.746 5.491 71.903 5.456 C 45.79 5.416 36.137 5.507 35.847 5.797 C 35.709 5.936 35.666 8.146 35.635 16.846 C 35.614 22.824 35.632 27.915 35.676 28.156 C 35.733 28.476 36.121 28.975 37.103 29.994 C 39.212 32.183 39.626 32.491 40.586 32.586 C 41.03 32.629 52.829 32.673 66.807 32.685 L 92.197 32.705 L 92.714 32.386 M 54.14 126.801 L 49.419 126.756 L 48.273 125.614 L 47.126 124.47 L 47.028 116.457 C 46.975 112.05 46.974 107.864 47.027 107.154 L 47.124 105.864 L 48.087 105.864 C 49.171 105.864 49.239 105.902 50.889 107.445 L 51.749 108.248 L 51.749 113.49 C 51.749 116.372 51.788 119.448 51.836 120.336 L 51.924 121.952 L 55.468 121.952 L 59.014 121.952 L 60.289 123.182 L 61.564 124.412 L 61.653 125.455 C 61.711 126.124 61.692 126.551 61.604 126.639 C 61.432 126.812 60.123 126.837 54.14 126.801 M 64.849 125.642 L 63.71 124.412 L 63.688 115.406 C 63.675 110.454 63.66 106.296 63.654 106.168 C 63.645 105.964 63.8 105.932 64.909 105.906 L 66.173 105.877 L 67.503 107.36 L 68.833 108.843 L 68.899 115.302 L 68.965 121.758 L 71.824 121.858 C 73.396 121.913 75.369 121.944 76.209 121.925 L 77.74 121.892 L 77.831 121.294 C 77.88 120.965 77.926 118.034 77.931 114.781 L 77.943 108.865 L 79.282 107.302 L 80.619 105.739 L 81.588 105.739 L 82.556 105.739 L 82.642 107.836 C 82.69 108.988 82.729 113.194 82.731 117.184 L 82.731 124.475 L 81.499 125.701 L 80.266 126.928 L 73.126 126.928 L 65.987 126.928 L 64.849 125.642 M 28.533 126.103 C 28.094 125.746 27.487 125.224 27.183 124.942 L 26.63 124.431 L 26.553 116.313 L 26.476 108.195 L 27.969 106.964 L 29.461 105.733 L 36.646 105.743 C 40.597 105.748 43.936 105.794 44.064 105.844 C 44.258 105.92 43.915 106.358 42.142 108.296 L 39.983 110.655 L 37.103 110.655 C 35.521 110.655 33.678 110.694 33.009 110.742 L 31.791 110.828 L 31.791 116.319 L 31.791 121.81 L 32.43 121.898 C 32.781 121.947 34.563 121.967 36.388 121.944 C 39.518 121.903 39.729 121.914 40.12 122.165 C 40.485 122.399 41.638 123.61 43.807 126.034 L 44.453 126.756 L 36.894 126.752 L 29.333 126.746 L 28.533 126.103 M 85.694 120.456 C 85.742 116.998 85.782 112.3 85.782 110.013 L 85.782 105.864 L 94.105 105.864 L 102.428 105.864 L 103.747 107.095 L 105.066 108.326 L 105.066 111.17 L 105.066 114.012 L 104.115 115.132 C 103.015 116.43 103.008 116.296 104.275 117.744 L 105.066 118.65 L 105.066 121.411 L 105.066 124.173 L 103.858 125.46 L 102.65 126.746 L 94.128 126.746 L 85.606 126.746 L 85.694 120.456 M 100.28 120.355 L 100.28 118.759 L 97.771 118.759 C 96.39 118.759 94.981 118.721 94.642 118.674 L 94.024 118.59 L 94.024 116.213 L 94.024 113.836 L 97.151 113.836 L 100.28 113.836 L 100.28 112.306 L 100.28 110.775 L 95.357 110.775 L 90.434 110.775 L 90.434 116.269 C 90.434 119.291 90.474 121.802 90.523 121.85 C 90.572 121.899 92.788 121.939 95.447 121.939 L 100.28 121.939 L 100.28 120.355 M 35.972 94.632 L 32.547 91.204 L 32.547 76.008 C 32.547 66.039 32.593 60.784 32.681 60.729 C 32.754 60.683 33.968 60.611 35.378 60.566 L 37.942 60.488 L 38.585 61.204 C 38.939 61.599 39.289 62.071 39.362 62.256 C 39.535 62.684 39.686 98.033 39.515 98.033 C 39.449 98.033 37.853 96.491 35.972 94.632 M 43.842 79.175 L 43.842 60.299 L 42.609 59.104 L 41.375 57.909 L 39.331 57.82 C 38.206 57.772 33.5 57.733 28.871 57.733 L 20.458 57.733 L 17.15 53.791 C 13.453 49.389 11.778 47.359 11.778 47.278 C 11.778 47.248 18.981 47.224 27.784 47.224 L 43.775 47.224 L 48.256 52.514 L 52.737 57.803 L 52.744 73.371 L 52.75 88.94 L 48.295 93.48 L 43.842 98.021 L 43.842 79.175 M 85.157 94.833 C 83.688 93.133 81.613 90.724 80.545 89.483 L 78.601 87.225 L 78.601 78.229 C 78.601 73.278 78.651 69.196 78.713 69.158 C 78.775 69.119 79.151 69.459 79.548 69.913 C 81.004 71.578 82.857 73.724 84.938 76.158 L 87.068 78.651 L 87.154 80.67 C 87.202 81.78 87.242 83.072 87.242 83.541 L 87.242 84.395 L 88.472 85.89 L 89.702 87.386 L 92.88 87.477 C 94.628 87.526 99.384 87.568 103.45 87.57 C 107.518 87.57 110.906 87.615 110.982 87.67 C 111.057 87.723 111.774 88.546 112.574 89.498 C 113.374 90.449 114.665 91.975 115.444 92.89 C 116.221 93.805 117.438 95.271 118.146 96.148 L 119.436 97.743 L 118.533 97.826 C 118.035 97.87 110.918 97.915 102.72 97.924 L 87.815 97.94 L 85.157 94.833 M 89.421 75.693 C 88.619 74.73 86.687 72.415 85.129 70.548 L 82.296 67.154 L 96.794 67.122 L 111.293 67.089 L 111.293 63.958 L 111.293 60.828 L 110.078 59.339 L 108.863 57.85 L 107.719 57.765 C 107.089 57.718 102.327 57.672 97.133 57.662 C 91.938 57.654 87.628 57.604 87.555 57.55 C 87.339 57.392 86.015 55.841 82.36 51.461 L 78.914 47.335 L 94.663 47.299 C 103.331 47.277 110.544 47.294 110.691 47.335 C 110.837 47.377 111.624 48.202 112.438 49.169 C 113.252 50.136 115.242 52.477 116.858 54.373 L 119.796 57.818 L 119.796 67.495 L 119.796 77.171 L 118.299 77.247 C 117.476 77.29 110.969 77.354 103.84 77.391 L 90.876 77.46 L 89.421 75.693 M 62.698 57.642 L 57.386 57.576 L 52.953 52.522 L 48.521 47.468 L 55.519 47.434 C 59.37 47.416 65.623 47.416 69.413 47.434 L 76.3 47.468 L 72.656 52.057 C 70.651 54.58 68.787 56.883 68.515 57.176 L 68.019 57.708 L 62.698 57.642 M 58.661 27.825 C 58.541 27.748 58.961 27.239 60.125 26.05 C 61.025 25.13 61.936 24.268 62.152 24.129 C 62.51 23.9 62.894 23.873 66.31 23.833 L 70.072 23.79 L 70.072 22.953 C 70.072 22.493 70.034 21.93 69.989 21.702 L 69.905 21.287 L 67.694 21.271 C 66.479 21.261 64.387 21.214 63.046 21.169 L 60.608 21.086 L 59.499 20.156 L 58.389 19.225 L 58.383 15.823 L 58.375 12.42 L 59.561 11.332 L 60.747 10.242 L 67.2 10.242 C 71.634 10.242 73.682 10.287 73.742 10.385 C 73.791 10.465 73.004 11.362 71.995 12.38 L 70.159 14.233 L 66.676 14.233 C 64.761 14.233 63.007 14.27 62.781 14.315 L 62.365 14.399 L 62.365 15.778 L 62.365 17.158 L 67.124 17.158 L 71.883 17.158 L 72.97 18.384 L 74.057 19.609 L 74.057 22.404 L 74.057 25.199 L 72.697 26.565 L 71.336 27.929 L 65.089 27.926 C 61.653 27.926 58.757 27.876 58.661 27.825 M 76.702 20.202 L 76.636 12.458 L 77.501 11.355 L 78.365 10.25 L 79.395 10.25 L 80.424 10.25 L 80.5 11.014 C 80.542 11.434 80.608 14.798 80.651 18.491 L 80.724 25.205 L 79.687 26.533 L 78.651 27.862 L 77.71 27.901 L 76.769 27.939 L 76.702 20.202 M 42.587 26.697 C 42 26.093 41.179 25.231 40.761 24.779 L 40.002 23.959 L 40.002 17.167 L 40.002 10.376 L 41.831 10.381 L 43.66 10.388 L 45.594 12.608 C 46.657 13.831 47.615 14.844 47.722 14.86 C 47.829 14.878 48.768 13.89 49.839 12.634 L 51.764 10.376 L 53.798 10.376 L 55.832 10.376 L 55.832 17.048 L 55.832 23.718 L 53.771 25.788 L 51.71 27.858 L 51.691 23.403 C 51.68 20.953 51.635 18.503 51.589 17.959 L 51.507 16.968 L 49.654 19.007 L 47.801 21.047 L 46.99 20.2 C 46.544 19.735 45.688 18.82 45.087 18.167 L 43.993 16.986 L 43.993 20.177 C 43.993 23.798 43.858 27.798 43.736 27.798 C 43.69 27.798 43.176 27.306 42.587 26.697 M 85.563 24.836 C 84.386 23.208 82.983 21.234 82.447 20.449 L 81.471 19.022 L 82.351 17.721 C 82.836 17.006 84.216 15.098 85.418 13.48 C 87.326 10.913 87.658 10.528 88.038 10.453 C 88.277 10.405 89.337 10.367 90.394 10.367 C 92.033 10.367 92.309 10.397 92.272 10.567 C 92.25 10.677 90.864 12.684 89.194 15.024 L 86.159 19.281 L 89.172 23.353 C 90.828 25.593 92.214 27.507 92.252 27.606 C 92.309 27.751 91.899 27.785 90.008 27.785 L 87.695 27.785 L 85.563 24.836 Z"></path>
+      </g></svg>
+    </div>
+    <div class="logo-block">
+      <div class="logo-eyebrow">Клуб владельцев · MSK</div>
+      <h1>Jetour <span>T2</span></h1>
+      <div class="hero-subtitle">Добро пожаловать в клубную базу Jetour T2. Здесь мы собрали полезные материалы, инструкции и опыт участников, чтобы нужная информация всегда была под рукой. Если вы хотите поделиться полезным материалом или нашли ошибку, нерабочую ссылку — напишите мне в канале клуба.<span class="hero-sign">Президент клуба — Анастасия Н.</span></div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div>
+      <div class="meta-label">Архив клуба</div>
+      <strong id="total-count">68</strong>
+      материалов в базе
+    </div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+  <input class="search-input" type="text" id="search" placeholder="Поиск по материалам... (напр. «адаптация», «люк», «масло»)">
+</div>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <a class="sidebar-item active" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#docs" onclick="scrollTo(&#39;docs&#39;)">
+      <span class="icon">📖</span> Мануалы и схемы <span class="sidebar-count">13</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#soft" onclick="scrollTo(&#39;soft&#39;)">
+      <span class="icon">📱</span> ГУ и софт <span class="sidebar-count">5</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#adapt" onclick="scrollTo(&#39;adapt&#39;)">
+      <span class="icon">⚙️</span> Адаптации <span class="sidebar-count">5</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#lifehacks" onclick="scrollTo(&#39;lifehacks&#39;)">
+      <span class="icon">🔧</span> Лайфхаки <span class="sidebar-count">12</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#problems" onclick="scrollTo(&#39;problems&#39;)">
+      <span class="icon">⚠️</span> Известные проблемы <span class="sidebar-count">9</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#to" onclick="scrollTo(&#39;to&#39;)">
+      <span class="icon">🛠️</span> Расходники и ТО <span class="sidebar-count">1</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#coding" onclick="scrollTo(&#39;coding&#39;)">
+      <span class="icon">💻</span> Кодинг и инженерка <span class="sidebar-count">3</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#videos" onclick="scrollTo(&#39;videos&#39;)">
+      <span class="icon">🎬</span> Видеоинструкции <span class="sidebar-count">16</span>
+    </a>
+    <a class="sidebar-item" href="file:///C:/Users/nikita/Downloads/Telegram%20Desktop/Base-1606159575.html#misc" onclick="scrollTo(&#39;misc&#39;)">
+      <span class="icon">📦</span> Разное <span class="sidebar-count">4</span>
+    </a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="content" id="content">
+
+    <!-- ===== МАНУАЛЫ И СХЕМЫ ===== -->
+    <section class="section" id="docs">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(210,210,210,0.1)">📖</div>
+        <div>
+          <div class="section-title">Мануалы и схемы</div>
+          <div class="section-desc">Официальная документация от производителя на русском языке</div>
+        </div>
+        <span class="section-badge">13 файлов</span>
+      </div>
+      <div class="cards">
+
+        <a class="card" href="https://drive.google.com/file/d/18V1OVFPzuXgxDIURhodjBxymiGh8glYx/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Официальный документ</div>
+          <div class="card-title">ОТТС Jetour T2</div>
+          <div class="card-desc">Одобрение типа транспортного средства. Официальные характеристики, массы, габариты. Нужен при гарантийных спорах.</div>
+          <div class="card-meta"><span class="tag ok">1.4 MB</span><span class="tag">Гарантия</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1ZJlcuH_8PX5_14RxJgi0Cm_n9xD_axMr/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Официальный документ</div>
+          <div class="card-title">ОТТС — 2WD 1.5 с разрешённым фаркопом</div>
+          <div class="card-desc">АТ и DCT. Подтверждение возможности установки фаркопа.</div>
+          <div class="card-meta"><span class="tag ok">1.6 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1VhcXfL6IWO6LF6ggn3okgQikuoBH9PWN/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал</div>
+          <div class="card-title">Механика двигателя SQRF4J20 (1.5T)</div>
+          <div class="card-desc">Полное руководство по двигателю 1.5 турбо.</div>
+          <div class="card-meta"><span class="tag">81.4 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1MyNuePCrJXVxH39bPiihJziNezu-N6l6/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал</div>
+          <div class="card-title">Двигатель F4J20 (2.0T) — RUS</div>
+          <div class="card-desc">Руководство по двигателю 2.0 турбо на русском.</div>
+          <div class="card-meta"><span class="tag">82.6 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1MFHYeAMbsTXAuTXmiRzXSYCkmbAgojWY/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал</div>
+          <div class="card-title">Система управления двигателем F4J20 — RUS</div>
+          <div class="card-desc">ЭБУ, датчики, управление двигателем 2.0T.</div>
+          <div class="card-meta"><span class="tag">5.9 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/15FJOdA3e88c9tc2QLAkTGrFpR2eAfH5Z/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал КПП</div>
+          <div class="card-title">КПП 730DHA (DCT — робот)</div>
+          <div class="card-desc">Руководство по роботизированной КПП.</div>
+          <div class="card-meta"><span class="tag">30.8 MB</span><span class="tag">DCT</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/19NKWsCw5RlFOKtoi5pOj7Q8NarSExkAs/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал КПП</div>
+          <div class="card-title">КПП 740DHB (DCT) — RUS</div>
+          <div class="card-desc">Обновлённое руководство по роботу 740DHB.</div>
+          <div class="card-meta"><span class="tag">31.7 MB</span><span class="tag">DCT</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/184MimQiVvMDaFgOk2THk3sGn4eOg7xH3/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал КПП</div>
+          <div class="card-title">КПП 840AHA (8AT — автомат) — RUS</div>
+          <div class="card-desc">Руководство по 8-ступенчатому автомату.</div>
+          <div class="card-meta"><span class="tag">5.5 MB</span><span class="tag">8AT</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1m0OomW0s-Zr_WGrUo6G5NL7gKBYd90-j/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Схемы</div>
+          <div class="card-title">Электрические схемы (DCT) — RUS</div>
+          <div class="card-desc">Полные электросхемы для версии с роботом.</div>
+          <div class="card-meta"><span class="tag">53.1 MB</span><span class="tag">DCT</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1JqRxRcN7PC33JZbXQCawpkn1b4x1JJ5o/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Схемы</div>
+          <div class="card-title">Электрические схемы (8AT) — RUS</div>
+          <div class="card-desc">Полные электросхемы для версии с автоматом.</div>
+          <div class="card-meta"><span class="tag">18.9 MB</span><span class="tag">8AT</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1mI1LVD6eAipDyqAQOw2FLW4EhpCtd570/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал</div>
+          <div class="card-title">Электрооборудование — RUS</div>
+          <div class="card-desc">Руководство по всему электрооборудованию автомобиля.</div>
+          <div class="card-meta"><span class="tag">76.1 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1L9e0fWH-pFYXNdoorM6ujCBOXDQPVB6f/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал</div>
+          <div class="card-title">Шасси T2 — RUS</div>
+          <div class="card-desc">Подвеска, тормоза, рулевое управление.</div>
+          <div class="card-meta"><span class="tag">19.0 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1bHCHR4BpRdGLmBg8KgXgF3xyJDknr3fA/view?usp=sharing" target="_blank" style="--card-color:var(--blue)">
+          <div class="card-type">PDF · Мануал</div>
+          <div class="card-title">Кузов T2 — RUS (Body)</div>
+          <div class="card-desc">Полное руководство по кузовным работам.</div>
+          <div class="card-meta"><span class="tag">83.1 MB</span></div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ===== ГУ И СОФТ ===== -->
+    <section class="section" id="soft">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(210,210,210,0.1)">📱</div>
+        <div>
+          <div class="section-title">Головное устройство и софт</div>
+          <div class="section-desc">Инструкции по работе с ГУ, установке приложений, перезагрузке</div>
+        </div>
+        <span class="section-badge">5 материалов</span>
+      </div>
+      <div class="cards">
+
+        <div class="card text-card" style="--card-color:var(--purple)">
+          <div class="card-type">Инструкция · ГУ</div>
+          <div class="card-title">Установка сторонних приложений через jaecoo.tech</div>
+          <div class="card-desc">Яндекс Навигатор, Музыка, Рустор и любые APK. Нужен ноутбук Windows и кабель USB-A.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать шаги" aria-expanded="false">Показать шаги</summary>
+            <ol class="instruction-steps expandable">
+              <li>Скачать утилиту HU2.exe с сайта <strong>jaecoo.tech</strong> (кнопка «Скачать утилиту»)</li>
+              <li>Подключить ноутбук к интернету (Wi-Fi или мобильный)</li>
+              <li>USB-кабель вставить в верхнее левое гнездо под «парящей консолью» → другой конец в ноут</li>
+              <li>В ГУ: Настройки → Общие → «Сведения о версии» → тапнуть ~10 раз справа → войти в инженерку</li>
+              <li>В инженерке найти кнопку «USB2.0» → нажать → выбрать нижнюю левую кнопку → закрыть «Звёздочкой»</li>
+              <li>Запустить HU2.exe → выбрать «Установить рекомендованные программы» → ждать ~1 минуту</li>
+              <li>Подключить ГУ к Wi-Fi → обновить приложения через Рустор</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--purple)">
+          <div class="card-type">Инструкция · ГУ</div>
+          <div class="card-title">Как войти в инженерное меню — 3 способа</div>
+          <div class="card-desc">Доступ к расширенным настройкам и диагностике ГУ.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать способы" aria-expanded="false">Показать способы</summary>
+            <ol class="instruction-steps expandable">
+              <li><strong>Способ 1:</strong> Настройки → Общие → «Сведения о версии» → тапнуть ~10 раз по правому краю экрана</li>
+              <li><strong>Способ 2:</strong> Телефон на ГУ → набрать <strong>*#20230730#*</strong></li>
+              <li><strong>Способ 3:</strong> ADB-подключение через кабель</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--purple)">
+          <div class="card-type">Инструкция · ГУ</div>
+          <div class="card-title">Перезагрузка ГУ — 3 способа</div>
+          <div class="card-desc">Если ГУ завис или работает некорректно.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать способы" aria-expanded="false">Показать способы</summary>
+            <ol class="instruction-steps expandable">
+              <li><strong>Способ 1:</strong> Через инженерное меню (видеоинструкция в разделе «Видео»)</li>
+              <li><strong>Способ 2:</strong> Телефон → набрать <strong>*#20230730#*</strong> → нажать кнопку REBOOT</li>
+              <li><strong>Способ 3:</strong> Зажать кнопку питания ГУ на 5+ секунд</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--purple)">
+          <div class="card-type">Инструкция · ГУ · iPhone</div>
+          <div class="card-title">Собеседник не слышит при звонке — решение для iPhone</div>
+          <div class="card-desc">Проблема с режимом изоляции голоса в iOS.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать решение" aria-expanded="false">Показать решение</summary>
+            <ol class="instruction-steps expandable">
+              <li>Во время звонка опустить шторку уведомлений (где Wi-Fi и Bluetooth)</li>
+              <li>Вверху появится доп. настройка <strong>«Телефон и элементы управления»</strong></li>
+              <li>Выбрать <strong>«Стандартное значение»</strong></li>
+              <li>Больше не включать режим изоляции голоса</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--purple)">
+          <div class="card-type">Инструкция · ADB · MacOS</div>
+          <div class="card-title">Установка Android Debug Bridge на MacOS</div>
+          <div class="card-desc">Для продвинутой работы с ГУ через терминал.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать команды" aria-expanded="false">Показать команды</summary>
+            <ol class="instruction-steps expandable">
+              <li>Установить iTerm или любой терминал</li>
+              <li>Установить Homebrew: <code class="inline-code">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></li>
+              <li>Установить Android Platform Tools: <code class="inline-code">brew install android-platform-tools</code></li>
+              <li>Запустить демон: <code class="inline-code">adb devices</code></li>
+              <li>Далее использовать <code class="inline-code">adb push</code> для загрузки файлов</li>
+            </ol>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== АДАПТАЦИИ ===== -->
+    <section class="section" id="adapt">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(212,192,132,0.12)">⚙️</div>
+        <div>
+          <div class="section-title">Адаптации</div>
+          <div class="section-desc">Пошаговые процедуры адаптации агрегатов</div>
+        </div>
+        <span class="section-badge">5 процедур</span>
+      </div>
+      <div class="cards">
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Процедура · КПП (DCT)</div>
+          <div class="card-title">Позиционирование дисков КПП (лечение рывков)</div>
+          <div class="card-desc">Устраняет рывки, толчки, неуверенный разгон. Делать до визита к дилеру.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать шаги" aria-expanded="false">Показать шаги</summary>
+            <ol class="instruction-steps expandable">
+              <li>Сесть в машину</li>
+              <li>Нажать кнопку зажигания <strong>один раз</strong>, не нажимая тормоз</li>
+              <li>Нажать тормоз и держать <strong>40 секунд минимум</strong></li>
+              <li>Не отпуская тормоз — нажать зажигание и завести машину</li>
+              <li>Держать тормоз ещё <strong>40 секунд</strong></li>
+              <li>Включить D, слегка нажать газ (снять автохолд) и проехать <strong>~300 м с очень плавным ускорением</strong></li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card" style="--card-color:var(--gold)">
+          <div class="card-type">PDF · Адаптация · DCT</div>
+          <div class="card-title">Адаптация сцепления (DCT) — официальная процедура</div>
+          <div class="card-desc">Файл PDF с официальной процедурой адаптации сцепления роботизированной КПП.</div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <a href="https://drive.google.com/file/d/1vKFYJjV0Vd3DsoD-WHcTT05MIFj_Jjr6/view?usp=sharing" target="_blank" class="inline-link-btn">📄 Adaptation.pdf</a>
+            <a href="https://drive.google.com/file/d/1yjBey8rIh1owZ0gXwvhw4HDgaEliPvwE/view?usp=sharing" target="_blank" class="inline-link-btn">📄 Yes/No.pdf</a>
+          </div>
+        </div>
+
+        <div class="card" style="--card-color:var(--gold)">
+          <div class="card-type">PDF · Адаптация · DCT</div>
+          <div class="card-title">Адаптация коробки DCT — плавный старт и задний ход</div>
+          <a href="https://drive.google.com/file/d/1z7Qf6w_4gWNWVUR8zLqJuZ6_O8F_Wttg/view?usp=sharing" target="_blank" class="inline-link-btn">📄 Открыть PDF</a>
+        </div>
+
+        <div class="card" style="--card-color:var(--gold)">
+          <div class="card-type">PDF · Адаптация · 8AT</div>
+          <div class="card-title">Адаптация коробки 8AT (автомат) — самостоятельная</div>
+          <a href="https://drive.google.com/file/d/1r9K1ykNomiQpF-xAWCvT2vlN_7LcolOk/view?usp=sharing" target="_blank" class="inline-link-btn">📄 Открыть PDF</a>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Процедура · Двигатель</div>
+          <div class="card-title">Адаптация дроссельной заслонки (педаль газа)</div>
+          <div class="card-desc">Восстанавливает заводскую отзывчивость педали газа. Занимает ~2 минуты.</div>
+          <a href="https://drive.google.com/file/d/1udhie6N6tVMR6rRfIMZIWcAa_mS2tPhM/view?usp=sharing" target="_blank" class="inline-link-btn">📄 PDF-инструкция</a>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Быстрая инструкция" aria-expanded="false">Быстрая инструкция</summary>
+            <ol class="instruction-steps expandable">
+              <li>Включить зажигание: нажать кнопку Start/Stop <strong>2 раза</strong> (не заводить!)</li>
+              <li>Нажать педаль газа <strong>до упора</strong> и держать <strong>30–40 секунд</strong></li>
+              <li>Не отпуская педаль — выключить зажигание одним нажатием Start/Stop</li>
+            </ol>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== ЛАЙФХАКИ ===== -->
+    <section class="section" id="lifehacks">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(162,255,0,0.12)">🔧</div>
+        <div>
+          <div class="section-title">Лайфхаки и инструкции</div>
+          <div class="section-desc">Полезные процедуры, советы от владельцев</div>
+        </div>
+        <span class="section-badge">12 материалов</span>
+      </div>
+      <div class="cards">
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Нейтраль (N) на заглушенном авто</div>
+          <div class="card-desc">Поставить коробку в нейтраль без запуска двигателя.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать" aria-expanded="false">Показать</summary>
+            <ol class="instruction-steps expandable">
+              <li>Включить зажигание (2-е нажатие Start/Stop) <strong>без нажатия тормоза</strong></li>
+              <li>Нажать тормоз</li>
+              <li>Потянуть ручку передач на себя и держать <strong>3 секунды</strong></li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Сброс межсервисного интервала</div>
+          <div class="card-desc">После самостоятельного или стороннего ТО. Без дилера.</div>
+          <div class="card-meta"><span class="tag">Видео в разделе «Видео»</span></div>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Отключение предупреждения о превышении скорости</div>
+          <div class="card-desc">Штатное отключение звукового предупреждения без вмешательства в прошивку.</div>
+          <div class="card-meta"><span class="tag">Видео в разделе «Видео»</span></div>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Сброс и калибровка режима приветствия кресла</div>
+          <div class="card-desc">Если кресло перестало отъезжать при открытии двери. Запас хода назад есть, но не работает.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать шаги" aria-expanded="false">Показать шаги</summary>
+            <ol class="instruction-steps expandable">
+              <li>Задвинуть кресло <strong>максимально вперёд</strong>, выйдя из авто</li>
+              <li>Максимально наклонить спинку <strong>вперёд</strong></li>
+              <li>Зажать кнопку Start/Stop на <strong>3–5 секунд</strong> (без тормоза, без запуска)</li>
+              <li>Подождать 3–5 секунд, затем выключить зажигание</li>
+              <li>Отодвинуть кресло в удобное положение, откинуть спинку, закрыть дверь</li>
+              <li>Открыть дверь — режим приветствия должен сработать</li>
+              <li>Повторить 1–6 раз если не вышло с первого раза</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Снятие боковой панели багажника</div>
+          <div class="card-desc">Без повреждений. Нужны головки 13–15, звёздочка, крестовая отвёртка.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать шаги" aria-expanded="false">Показать шаги</summary>
+            <ol class="instruction-steps expandable">
+              <li>Выкрутить 2 самореза</li>
+              <li>Снять болты крепления блестящих крючков в багажнике</li>
+              <li>Открутить крепление заднего ремня безопасности</li>
+              <li>Откинуть заднюю спинку кресла</li>
+              <li>Снять панель</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Подключение регистратора к блоку предохранителей</div>
+          <div class="card-desc">Аккуратное подключение без лишних проводов, в салонный блок у водителя.</div>
+          <div class="card-meta"><span class="tag">Схема в папке files</span></div>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Аварийный запуск — разбит бампер / не работает брелок</div>
+          <div class="card-desc">Если сломало квадратный разъём или потерян брелок.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Показать" aria-expanded="false">Показать</summary>
+            <div class="expandable" style="font-size:12px;color:var(--text-dim)">
+              <div style="margin-bottom:8px">Соединить провода по схеме (проверить что боковые блоки целы):</div>
+              <div style="line-height:1.8">
+                • чёрные 12 и 5<br>
+                • зелено-чёрный 8<br>
+                • розово-чёрный 6<br>
+                <br>Если сломан квадратный разъём:<br>
+                • 15 — бело-чёрный<br>
+                • 13 — чёрный<br>
+                • 6 — бело-зелёный<br>
+                • 16 — зелено-белый<br>
+                • 10 — бело-красный (обязательно изолировать!)<br>
+                • 11 — зелено-чёрный
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция · DIY</div>
+          <div class="card-title">Самостоятельная регулировка схождения (увод, положение руля)</div>
+          <div class="card-desc">Метод с ниткой. Устраняет незначительный увод и смещение руля. Проверено на 2000 км — резина в норме, машина идёт ровно.</div>
+          <div class="card-meta"><span class="tag warn">⚠️ Выполнять осторожно</span><span class="tag">Передняя ось</span></div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Инструкция">Инструкция</summary>
+            <div class="expandable" style="font-size:12px;color:var(--text-dim)">
+              <strong style="color:var(--text)">Условия:</strong> ровная поверхность, одинаковые колёса, одинаковое давление в шинах.<br><br>
+              <strong style="color:var(--text)">Шаги:</strong>
+              <ol class="instruction-steps" style="margin-top:6px">
+                <li>Выставить руль в ноль визуально (прямо).</li>
+                <li>Натянуть нитку ровно посередине колёс по кругу с каждой стороны.</li>
+                <li>Между ниткой и <strong>задним</strong> колесом (со стороны бампера) с обеих сторон вложить вставку <strong>толщиной 1 см</strong> — это даст отрицательное схождение как ориентир.</li>
+                <li>Смотрим на передние колёса: нитка должна <em>чуть касаться</em> обода переднего колеса со стороны двери. Если колесо смотрит в сторону — нужна регулировка.</li>
+                <li>Залезть под машину, найти рулевую тягу. Ключи <strong>16 и 22</strong>.</li>
+                <li>Поставить метки на тяге — чтобы можно было вернуть всё назад.</li>
+                <li>Ослабить наконечник, провернуть рулевую тягу на <strong>¼ оборота</strong>, снова проверить по нитке.</li>
+                <li>Затянуть наконечник.</li>
+              </ol>
+              <br>
+              <span class="note-accent">💡 После регулировки рекомендуется проверить развал-схождение на стенде при ближайшем ТО.</span>
+            </div>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция · ELM</div>
+          <div class="card-title">ELM-сканер: что купить и как использовать</div>
+          <div class="card-desc">Читать и сбрасывать ошибки, смотреть датчики — без поездки к дилеру.</div>
+          <div class="card-meta"><span class="tag">Читать ошибки</span><span class="tag">Сбрасывать ошибки</span><span class="tag">Датчики</span><span class="tag">TPMS</span></div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Подробнее">Подробнее</summary>
+            <div class="expandable" style="font-size:12px;color:var(--text-dim)">
+              <strong style="color:var(--text)">Сканер:</strong> ROKODIL SCANX (OBD2 на базе ELM327)<br>
+              iOS + Android, поддерживает кодирование ЭБУ, универсален для авто с 2000 г.<br>
+              <a href="https://ozon.ru/t/5Uu85G1" target="_blank" style="color:var(--gold)">→ Ozon</a><br><br>
+              <strong style="color:var(--text)">Приложение:</strong> CarScanner — сразу брать <strong>Pro версию</strong>.<br><br>
+              <strong style="color:var(--text)">Профиль для подключения:</strong> <strong style="color:var(--paper)">Chery Tigo 9</strong><br><br>
+              <strong style="color:var(--text)">Что можно делать на T2:</strong>
+              <ul style="margin:6px 0 0 14px;line-height:1.8">
+                <li>Читать и сбрасывать ошибки ЭБУ</li>
+                <li>Смотреть показания датчиков в реальном времени</li>
+                <li>В разделе датчиков — получить <strong>ID датчиков давления в шинах (TPMS)</strong></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="card" style="--card-color:var(--green)">
+          <div class="card-type">PDF · Памятка</div>
+          <div class="card-title">Памятка Jetour T2 — экстренные случаи</div>
+          <div class="card-desc">Батарейка, проушина, механический ключ, аварийное открытие задней двери, запуск при разряженной АКБ, замена дворников, детский замок.</div>
+          <a href="https://drive.google.com/file/d/1Gsu1aW2W4XuirvkHD3h9TH55G73GJotK/view?usp=sharing" target="_blank" class="inline-link-btn neon">📄 Открыть PDF (3 MB)</a>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--green)">
+          <div class="card-type">Инструкция</div>
+          <div class="card-title">Рации Baofeng — частоты и как не убить рацию</div>
+          <div class="card-desc">Частоты для клубных выездов и 5 способов убить Baofeng — что категорически нельзя делать.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Частоты">Частоты</summary>
+            <div class="expandable" style="font-size:13px;color:var(--text-dim)">
+              🏙️ <strong style="color:var(--text)">Город:</strong> 446.068 МГц (Моторола канал 6, PMR-6)<br>
+              🌲 <strong style="color:var(--text)">Лес:</strong> 147.000 МГц
+            </div>
+          </details>
+          <details class="details-block" style="margin-top:6px">
+            <summary class="expand-btn" data-label="Как не убить Baofeng">Как не убить Baofeng</summary>
+            <div class="expandable" style="font-size:12px;color:var(--text-dim)">
+              <ol class="instruction-steps">
+                <li><strong style="color:var(--text)">Не заливать чужую прошивку</strong> — файл настроек от другой рации не подойдёт. Рация умрёт.</li>
+                <li><strong style="color:var(--text)">Не расширять диапазон «по максимуму»</strong> — после этого часто перестаёт открываться вкладка SETTINGS.</li>
+                <li><strong style="color:var(--text)">Не выходить на передачу за пределами рабочего диапазона трансивера</strong> — диапазон указан на тыльной стороне под аккумулятором.</li>
+                <li><strong style="color:var(--text)">Не выходить на передачу за пределами диапазона антенны</strong> — диапазон указан в характеристиках и около разъёма. Не всем китайским характеристикам антенн можно верить.</li>
+                <li><strong style="color:var(--danger)">Никогда не нажимать PTT (кнопку передачи) со снятой антенной</strong> — выгорает выходной каскад. Не починить.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <a class="card" href="https://drive.google.com/file/d/1LKZZpKr8vV_htC585l33Qe_bG-mE4qq4/view?usp=sharing" target="_blank" style="--card-color:var(--green)">
+          <div class="card-type">PDF · Технический</div>
+          <div class="card-title">AWD / BorgWarner — информация по агрегату</div>
+          <div class="card-desc">Официальная информация от BorgWarner по муфте полного привода. EU-версия.</div>
+          <div class="card-meta"><span class="tag ok">1.9 MB</span></div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ===== ИЗВЕСТНЫЕ ПРОБЛЕМЫ ===== -->
+    <section class="section" id="problems">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(212,192,132,0.12)">⚠️</div>
+        <div>
+          <div class="section-title">Известные проблемы и решения</div>
+          <div class="section-desc">Типичные неисправности, бюллетени, гарантийные случаи</div>
+        </div>
+        <span class="section-badge">9 материалов</span>
+      </div>
+      <div class="cards">
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Проблема · Электрика</div>
+          <div class="card-title">Конденсат в плафоне — заливает плату</div>
+          <div class="card-desc">Не зависит от наличия люка. Конденсат капает на плату плафона и выводит её из строя.</div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Решение">Решение</summary>
+          <div class="expandable" style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            <strong style="color:var(--text)">Профилактика:</strong><br>
+            1. Плафон снимается без инструмента — тянуть от зеркала вниз<br>
+            2. Проклеить место образования конденсата шумкой (битопласт, пирамиды)<br>
+            3. Плату разобрать, очистить, покрыть лаком <strong>Пластик-71</strong> с двух сторон<br>
+            4. Сушить феном при 170–200°C (~5 мин) или при комнатной 6 часов<br><br>
+            <span class="note-accent">⚠️ Конденсат активнее при температуре выше 22.5°C в салоне</span>
+          </div>
+          </details>
+        </div>
+
+        <div class="card" style="--card-color:var(--gold)">
+          <div class="card-type">Бюллетень · Гарантия</div>
+          <div class="card-title">SDB-BD-2024-017 — Доработка люка</div>
+          <div class="card-desc">Официальный бюллетень по доработке панорамного люка. Целесообразно делать не ранее 19.11.2024. Первая итерация — технология может меняться.</div>
+          <a href="https://drive.google.com/file/d/1gOLOBrck76tK8luszJhx6IdpC-op6gt4/view?usp=sharing" target="_blank" class="inline-link-btn">📄 Открыть бюллетень (768 KB)</a>
+          <div class="card-meta"><span class="tag warn">Гарантийный</span></div>
+        </div>
+
+        <div class="card" style="--card-color:var(--gold)">
+          <div class="card-type">Бюллетень · Гарантия</div>
+          <div class="card-title">PIB_INF_2025_002 — «Форточки» (облицовка окна задней четверти)</div>
+          <div class="card-desc">Официальный бюллетень по форточкам задних дверей. Предъявить дилеру для выполнения по гарантии.</div>
+          <a href="https://drive.google.com/file/d/1fPyz2wlhrbWVh-8A5aWPpmdoo9fyE-_1/view?usp=sharing" target="_blank" class="inline-link-btn">📄 Открыть бюллетень (1.4 MB)</a>
+          <div class="card-meta"><span class="tag warn">Гарантийный</span></div>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Проблема · КПП DCT</div>
+          <div class="card-title">Рывки и вибрация при старте — робот</div>
+          <div class="card-desc">Три уровня решения в порядке возрастания вмешательства.</div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Решения">Решения</summary>
+          <ol class="instruction-steps expandable">
+            <li>Позиционирование дисков КПП (см. раздел «Адаптации»)</li>
+            <li>Адаптация сцепления (PDF в разделе «Адаптации»)</li>
+            <li>Обновление прошивки робота у дилера — только если всё выше не помогло. После «жадного» обновления может стать хуже</li>
+          </ol>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Проблема · Электрика</div>
+          <div class="card-title">Омыватель заднего окна — трубка соскакивает, мочит блок</div>
+          <div class="card-desc">Жидкость льётся через бардачок на коммуникационный блок. Вызывает ошибки по маслу, тормозной жидкости, не запираются двери.</div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Решение">Решение</summary>
+          <div class="expandable" style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            Трубка соскакивает на соединении. Из-за густой незамерзайки. Найти соединение и зафиксировать трубку. Видео-инструкция в разделе «Видео».
+          </div>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Проблема · Топливная система</div>
+          <div class="card-title">Не заправить «до полного» — клапан адсорбера</div>
+          <div class="card-desc">Пистолет щёлкает раньше времени, бак не принимает полный объём.</div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Решение">Решение</summary>
+          <div class="expandable" style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            Клапан адсорбера установлен неправильно. Перевернуть клапан: сжать хомутики синего и чёрного шлангов, снять трубки, вытащить клапан вверх (защелок нет), перевернуть, установить обратно.
+          </div>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Проблема · Топливная система</div>
+          <div class="card-title">Топливный насос — диагностика и замена</div>
+          <div class="card-desc">Горит предохранитель 15А на насос. Причина часто — неисправный регулятор давления (не насос). Реальный кейс с разбором.</div>
+          <div class="card-meta">
+            <span class="tag warn">Gарантийный случай</span>
+          </div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Детали кейса">Детали кейса</summary>
+          <div class="expandable" style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            Насос: <strong style="color:var(--text)">Rocket 518DBAAB</strong> (аналог 518AAAAA от Гранты 2023)<br>
+            Регулятор давления: <strong style="color:var(--text)">LKT001-4</strong> — решается уплотнительным кольцом<br>
+            Норма: давление 4 атм, ток 6А
+          </div>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Проблема · Рулевое</div>
+          <div class="card-title">Скрип рулевых карданчиков</div>
+          <div class="card-desc">Скрип под рулём при определённом угле поворота. Появляется непостоянно.</div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Решение">Решение</summary>
+          <div class="expandable" style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            Под рулём два карданчика. Забрызгать силиконовой смазкой, потом крутить руль влево-вправо до отсечек ~5 минут стоя на месте. Повторять при появлении скрипа. Обычно проходит через несколько дней.
+          </div>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--gold)">
+          <div class="card-type">Проблема · Халдекс · Антикор</div>
+          <div class="card-title">Халдекс: влажный штекер + скрытые полости без антикора</div>
+          <div class="card-desc">Штекер разъёма Haldex намокает и окисляется. Дилерский антикор не покрывает скрытые полости.</div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Что делать">Что делать</summary>
+          <div class="expandable" style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            1. Обработать штекер Haldex спреем для контактов + жидкой изолентой-спреем<br>
+            2. Обработать скрытые полости самостоятельно (Мовиль-цинк, 1 баллон на всё днище)<br>
+            <span class="note-accent">⚠️ Особенно важно для любителей бездорожья</span>
+          </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== ТО И РАСХОДНИКИ ===== -->
+    <section class="section" id="to">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(210,210,210,0.1)">🛠️</div>
+        <div>
+          <div class="section-title">Расходники и ТО своими руками</div>
+          <div class="section-desc">Артикулы, объёмы, допуски</div>
+        </div>
+        <span class="section-badge">1 таблица</span>
+      </div>
+      <div class="cards">
+
+        <div class="card text-card" style="--card-color:var(--blue); grid-column: 1 / -1;">
+          <div class="card-type">Справочник · Артикулы</div>
+          <div class="card-title">Полный список расходников для самостоятельного ТО</div>
+          <div class="card-desc" style="margin-bottom:12px">⚠️ Список не является официальной рекомендацией. Совместимость проверяйте самостоятельно.</div>
+
+          <div class="info-grid">
+
+            <div class="info-tile">
+              <div style="font-weight:500;color:var(--text);margin-bottom:8px">🔴 Двигатель</div>
+              <div style="color:var(--text-muted);line-height:2">
+                Масло: ACEA C5, 5.2 л<br>
+                Фильтр масл.: <strong style="color:var(--text)">Chery 4801012010</strong> (синий!)<br>
+                Фильтр воздушный: <strong style="color:var(--text)">Jetour 151000295AA</strong><br>
+                Фильтр салонный: <strong style="color:var(--text)">Chery F18-8107041</strong><br>
+                Свечи (4 шт): <strong style="color:var(--text)">Denso SXU22HDR8</strong><br>
+                Момент свечей: 20–25 Нм<br>
+                Сливная пробка: <strong style="color:var(--text)">481H1002042</strong><br>
+                Шайба сливной: <strong style="color:var(--text)">481H1002041</strong>
+              </div>
+            </div>
+
+            <div class="info-tile">
+              <div style="font-weight:500;color:var(--text);margin-bottom:8px">⚙️ РКПП (DCT)</div>
+              <div style="color:var(--text-muted);line-height:2">
+                Масло: <strong style="color:var(--text)">Sinopec DCTF-GS</strong>, 5.2 л<br>
+                (аналог: Lukoil DCTF-FE)<br>
+                Болт уровня масла: <strong style="color:var(--text)">PD4C-7N439-AA</strong><br>
+                Сливная пробка: <strong style="color:var(--text)">LD2C-7409-AA</strong>
+              </div>
+            </div>
+
+            <div class="info-tile">
+              <div style="font-weight:500;color:var(--text);margin-bottom:8px">⚙️ АКПП (8AT)</div>
+              <div style="color:var(--text-muted);line-height:2">
+                Масло: <strong style="color:var(--text)">Sinopec ATF-GS</strong><br>
+                (аналог: Toyota ATF-WS)<br>
+                Частичная замена: 4–5 л
+              </div>
+            </div>
+
+            <div class="info-tile">
+              <div style="font-weight:500;color:var(--text);margin-bottom:8px">🔄 Редукторы и Haldex</div>
+              <div style="color:var(--text-muted);line-height:2">
+                Угловой редуктор: 75W-85, 400 мл<br>
+                Задний редуктор (eLSD): <strong style="color:var(--text)">GL-5 LS 75W-90</strong>, 600–700 мл<br>
+                ⚠️ Редуктор + муфта = единый агрегат, общее масло<br>
+                Haldex: <strong style="color:var(--text)">Castrol Halbot 311</strong>, 500–600 мл<br>
+                Пробки редукторов: <strong style="color:var(--text)">F26-1802013BJ</strong>
+              </div>
+            </div>
+
+            <div class="info-tile">
+              <div style="font-weight:500;color:var(--text);margin-bottom:8px">🧪 Прочие жидкости</div>
+              <div style="color:var(--text-muted);line-height:2">
+                Антифриз: <strong style="color:var(--text)">G12+ / G12++</strong> (фиолетовый!), 10.5 л<br>
+                Тормозная жидкость: <strong style="color:var(--text)">DOT-4</strong><br>
+                Хладагент кондиционера: <strong style="color:var(--text)">R134a</strong>, 600 г
+              </div>
+            </div>
+
+            <div class="info-tile">
+              <div style="font-weight:500;color:var(--text);margin-bottom:8px">🛑 Тормоза и кузов</div>
+              <div style="color:var(--text-muted);line-height:2">
+                Колодки передние: <strong style="color:var(--text)">F26-3501080</strong><br>
+                Колодки задние: <strong style="color:var(--text)">F26-3502080</strong><br>
+                Нижние резинки двери: <strong style="color:var(--text)">F266207121 / F266207122</strong><br>
+                Наконечник рул. тяги левый: <strong style="color:var(--text)">201000969AA</strong>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== КОДИНГ ===== -->
+    <section class="section" id="coding">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(210,210,210,0.1)">💻</div>
+        <div>
+          <div class="section-title">Кодинг и инженерное меню</div>
+          <div class="section-desc">Таблицы кодинга, доступ к скрытым функциям</div>
+        </div>
+        <span class="section-badge">3 материала</span>
+      </div>
+      <div class="cards">
+
+        <a class="card" href="https://drive.google.com/file/d/1prZaoyOWZk3xUUaxdleHUMDhqxDfoEq-/view?usp=sharing" target="_blank" style="--card-color:var(--purple)">
+          <div class="card-type">XLSX · Кодинг</div>
+          <div class="card-title">Кодинг T2 v2 — таблица параметров</div>
+          <div class="card-desc">Редакция от 15.08.2025. Приведено в соответствие с меню авто. Следующая редакция — с описанием систем.</div>
+          <div class="card-meta"><span class="tag">27 KB</span><span class="tag warn">Expedition</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1FyN5HQSoFsY5vEkcrrUWlnRMHS_qR7_a/view?usp=sharing" target="_blank" style="--card-color:var(--purple)">
+          <div class="card-type">XLSX · Кодинг</div>
+          <div class="card-title">Кодинг для комплектации Экспедишн</div>
+          <div class="card-desc">Первая версия таблицы кодинга для комплектации Expedition.</div>
+          <div class="card-meta"><span class="tag">11 KB</span></div>
+        </a>
+
+        <div class="card text-card" style="--card-color:var(--purple)">
+          <div class="card-type">Инструкция · Инженерка</div>
+          <div class="card-title">Доступ во вторую инженерку</div>
+          <div class="card-desc">Расширенное инженерное меню с доп. параметрами диагностики.</div>
+          <details class="details-block">
+          <summary class="expand-btn" data-label="Показать формулу">Показать формулу</summary>
+          <div class="expandable" style="margin-top:8px;font-size:12px;color:var(--text-dim)">
+            Формула пароля: <strong style="color:var(--paper)">последние 6 цифр серийного номера × 802018</strong><br>
+            Берём последние 6 цифр результата умножения — это и есть пароль.<br><br>
+            <span class="note-accent">⚠️ Используйте только если понимаете что делаете</span>
+          </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== ВИДЕО ===== -->
+    <section class="section" id="videos">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(162,255,0,0.12)">🎬</div>
+        <div>
+          <div class="section-title">Видеоинструкции</div>
+          <div class="section-desc">Видео от участников клуба — смотри и повторяй</div>
+        </div>
+        <span class="section-badge">23 видео</span>
+      </div>
+      <div class="cards">
+
+        <a class="card" href="https://rutube.ru/video/private/8c3fe872c236e66ff259fc9ce8b17009/?p=zx3brGWMhi684jCzp7PDAw" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Инженерка + перезагрузка ГУ</div>
+          <div class="card-desc">Как зайти в инженерное меню и перезагрузить головное устройство.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/ba52ddc2a21701a9db548bacf771c6d6/?p=XVS8YWUJvSQ4xwV88_Yvyw" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Адаптация панорамного люка</div>
+          <div class="card-desc">Процедура адаптации люка после отключения аккумулятора или сброса настроек — без этого люк может не закрываться полностью.</div>
+        </a>
+
+        
+
+        <a class="card" href="https://rutube.ru/video/private/a6a3dd0a4fe792efce57967940718d42/?p=nRypH9lFPIivSOMa6P0JGA" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Сброс межсервисного интервала</div>
+          <div class="card-desc">Как сбросить напоминание о плановом ТО через меню автомобиля после замены масла.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/4d5285cbb1314ff883841b9f16e0d8c6/?p=Om5yl7DEa0Ep-h8z31W4HA" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Отключение предупреждения о превышении скорости</div>
+          <div class="card-desc">Отключение звукового сигнала при превышении заданного порога скорости в настройках ГУ.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/d23d4eba40d796eed667b8e6ef4eee05/?p=UhFy4TZ_eVSlHArcr1-VCQ" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Снятие декоративных колпачков ступиц</div>
+          <div class="card-desc">Как снять пластиковые колпачки центров колёс без инструмента и не повредив защёлки.</div>
+        </a>
+
+        <div class="card text-card" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Снятие боковой панели + установка подсветки</div>
+          <div class="card-desc">Снятие боковой обшивки багажника, прокладка проводки и установка светодиодной подсветки.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Все части">Все части</summary>
+            <div class="expandable" style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+              <a href="https://rutube.ru/video/private/930dcf4736221b0fd4b1446a279962e4/?p=0Em8Dll7WdLmp2NRgpJULQ" target="_blank" class="inline-link-btn">▶ Часть 1 — снятие панели (0:22)</a>
+              <a href="https://rutube.ru/video/private/ad09a9f259261c55b97ddacf2c302822/?p=dC9TTeJQWjrSsA2vU4W74Q" target="_blank" class="inline-link-btn">▶ Часть 2 — прокладка кабеля и подсветка (0:16)</a>
+            </div>
+          </details>
+        </div>
+
+        <div class="card text-card" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Снятие запасного колеса</div>
+          <div class="card-desc">Два видео по снятию запаски с подвесного кронштейна под кузовом — короткая версия и подробная с описанием инструмента и камеры заднего вида.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Открыть">Открыть</summary>
+            <div class="expandable" style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+              <a href="https://rutube.ru/video/private/2e8fd914d884bbb6a15249ac22442a79/?p=Tecq__xB56WNNHVALLZdaQ" target="_blank" class="inline-link-btn">▶ Версия 1 — краткая (3:54)</a>
+              <a href="https://rutube.ru/video/private/16e3bcc775e31e1b9e325ebb5fc8b729/?p=IZKqiAmg0-avpxdcVd577w" target="_blank" class="inline-link-btn">▶ Версия 2 — подробная, с камерой заднего вида</a>
+            </div>
+          </details>
+        </div>
+
+        <a class="card" href="https://rutube.ru/video/private/deacfa1be01cd120a31fa2077c2b66dc/?p=0oyGuMhIiqn-qkDIIOflrg" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Калибровка шторки панорамного люка</div>
+          <div class="card-desc">Процедура обучения (калибровки) моторизованной шторки панорамы — нужна после сброса питания или при неправильной работе.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/c61e50c951ebc95d042ef7d5cc0cc075/?p=hgD-3QlZPfWG9bmp7S82cg" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Ремонт</div>
+          <div class="card-title">Снятие ребристых накладок</div>
+          <div class="card-desc">Как снять рельефные пластиковые накладки без повреждений — последовательность и точки крепления.</div>
+        </a>
+
+        <div class="card text-card" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Ремонт</div>
+          <div class="card-title">Снятие переднего бампера</div>
+          <div class="card-desc">Два варианта снятия: с решёткой радиатора и альтернативный способ без неё.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Все варианты">Все варианты</summary>
+            <div class="expandable" style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+              <a href="https://rutube.ru/video/private/31529b865849aeabdf9ea13edaa3bbc1/?p=Ynh82tRUpqk7cUy1uITIBg" target="_blank" class="inline-link-btn">▶ Вариант 1 — с решёткой радиатора</a>
+              <a href="https://rutube.ru/video/private/78210fe788668392c1de5dee1376a056/?p=7BbERv2cqN6y3VrR33vb0A" target="_blank" class="inline-link-btn">▶ Вариант 2 — альтернативный (Казахстан)</a>
+            </div>
+          </details>
+        </div>
+
+        <a class="card" href="https://rutube.ru/video/private/58a73f5bbc486dc26736fc866e9a37c1/?p=EE1qnzRJHAgeWk3AEn5_aw" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Штатный автозапуск</div>
+          <div class="card-desc">Демонстрация работы встроенного дистанционного запуска двигателя с штатного брелка.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/fd56754c5743ac397d459b4e3c59b3de/?p=dYouK24tjPe04JQQmv9t5A" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Сервисный режим дворников</div>
+          <div class="card-desc">Перевод стеклоочистителей в удобное вертикальное положение для замены щёток — активируется из меню.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/3f59e2ecf2d4d74eaab21e1d9e4fb4aa/?p=r9AccmaMgfHQ6Cc6ybmFzA" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Ремонт</div>
+          <div class="card-title">Слетевший шланг задней омывайки — ремонт</div>
+          <div class="card-desc">Что делать, если шланг омывателя заднего стекла слетел с форсунки: как добраться и зафиксировать без разборки.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/98a8b78119719bf26e5afcf0b9c61e03/?p=Vf6xmkN7ZhqfGYyDxfenLA" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Аварийное открытие — разряжен брелок или аккумулятор</div>
+          <div class="card-desc">Как открыть автомобиль механическим ключом из брелка, если батарейка в брелке или аккумулятор в машине полностью разряжены.</div>
+        </a>
+
+      
+<a class="card" href="https://rutube.ru/video/private/efbe7ba4df018df5341b2f311ddde33c/?p=tAEHfGdZM5X0ro3JjtmuMA" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Замена салонного фильтра</div>
+          <div class="card-desc">Пошаговая замена салонного фильтра — где расположен, как снять и установить.</div>
+        </a>
+
+        <div class="card text-card" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Установка полноразмерной запаски</div>
+          <div class="card-desc">Полный процесс установки полноразмерного запасного колеса вместо штатной докатки.</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Все части">Все части</summary>
+            <div class="expandable" style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+              <a href="https://rutube.ru/video/private/de0addd6ca0841b857616a8c1890d7bf/?p=tNrv0DYQnrKLqLUAUiWfrA" target="_blank" class="inline-link-btn">▶ Часть 1</a>
+              <a href="https://rutube.ru/video/private/90197d97ef0712b80eabe981f16e500c/?p=UpAsNkaJB3BvT_iWMQj5Ww" target="_blank" class="inline-link-btn">▶ Часть 2</a>
+              <a href="https://rutube.ru/video/private/3181d4fff26b19d251cd0ba3fda27ee5/?p=jQexOaxW-ATHHmWERPaWmg" target="_blank" class="inline-link-btn">▶ Часть 3</a>
+              <a href="https://rutube.ru/video/private/0be6481e74d1e0b28492d6080c49a93f/?p=axe5JAWfGMoK-CJ7paXquw" target="_blank" class="inline-link-btn">▶ Часть 4</a>
+              <a href="https://rutube.ru/video/private/ec913d79ab8a638a72e93118417fb300/?p=IWKDQWAmTZYwJwge2ztOYg" target="_blank" class="inline-link-btn">▶ Часть 5</a>
+            </div>
+          </details>
+        </div>
+
+
+        <div class="card text-card" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Замена заднего дворника</div>
+          <div class="card-desc">Два варианта замены: со снятием запасного колеса (ч.1–2) и без снятия (ч.3).</div>
+          <details class="details-block">
+            <summary class="expand-btn" data-label="Все части">Все части</summary>
+            <div class="expandable" style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+              <a href="https://rutube.ru/video/private/89c329b557ad571241600f12e6188272/?p=KmjlAIQ692x5ThZ7H2Sanw" target="_blank" class="inline-link-btn">▶ Ч.1 — со снятой запаской</a>
+              <a href="https://rutube.ru/video/private/692dbf9aae5b183f045253bdb78f86c4/?p=OSsgufVghaqomtBuE0Kwxg" target="_blank" class="inline-link-btn">▶ Ч.2 — со снятой запаской (продолжение)</a>
+              <a href="https://rutube.ru/video/private/b9511edbd9d1a1d523dc58de55da9a25/?p=yN2QbntTccOjYQjY8eDCLw" target="_blank" class="inline-link-btn">▶ Ч.3 — без снятия запаски</a>
+            </div>
+          </details>
+        </div>
+
+
+
+        <a class="card" href="https://rutube.ru/video/private/806de94b29c66c5d37b659b5acd5c13f/?p=uMn7d9j0zmT3Y0QnZhGqDg" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Ремонт</div>
+          <div class="card-title">Скрип рулевых кардаников — диагностика и устранение</div>
+          <div class="card-desc">Демонстрация скрипа и метод устранения (обработка силиконом).</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/7216de484de3577de23b37862cdd1745/?p=9pRs1m2-VLTJeheAv8sp3Q" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Ремонт</div>
+          <div class="card-title">Устранение скрипа</div>
+          <div class="card-desc">Поиск и устранение постороннего скрипа — разбор типичных мест и методов фиксации.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/7473dd729a84d425046eff97630e5cff/?p=K1wLfHcrqivB7fYUpUB66A" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Обслуживание</div>
+          <div class="card-title">Доступ к свечам зажигания</div>
+          <div class="card-desc">Как добраться до свечей зажигания на двигателе T2: что нужно снять и в какой последовательности.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/46e8988b76f18e9b2a5564cc2bb10b75/?p=zzbPeEbEqfsBzFC4SGVWFQ" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Проблема Android Auto — решение</div>
+          <div class="card-desc">Решение проблемы с подключением и работой Android Auto на головном устройстве T2.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/video/private/4be92b0b8524e2d520bf56df061702b2/?p=8-UyPJ7LQNgtfLsNvNJWKA" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Электрика</div>
+          <div class="card-title">Как перезагрузить ГУ через инженерное меню</div>
+          <div class="card-desc">Принудительная перезагрузка головного устройства через инженерское меню — помогает при зависании или глюках мультимедиа.</div>
+        </a>
+
+        <a class="card" href="https://rutube.ru/shorts/c487b5a5b480951d1af4787cbadcb440/" target="_blank" style="--card-color:var(--accent)">
+          <div class="card-type">Видео · Ремонт</div>
+          <div class="card-title">Протекающая задняя форсунка омывателя — решение</div>
+          <div class="card-desc">Устранение течи задней форсунки омывателя заднего стекла.</div>
+        </a>
+</div>
+    </section>
+
+    <!-- ===== РАЗНОЕ ===== -->
+    <section class="section" id="misc">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(210,210,210,0.1)">📦</div>
+        <div>
+          <div class="section-title">Разное</div>
+          <div class="section-desc">Шрифт, ремонт ЛКП, антикор, кузовной ремонт</div>
+        </div>
+        <span class="section-badge">4 материала</span>
+      </div>
+      <div class="cards">
+
+        <a class="card" href="https://drive.google.com/file/d/1712q-wWMsbaN3SDHo96cTO5BYBD6aNqU/view?usp=sharing" target="_blank" style="--card-color:var(--text-muted)">
+          <div class="card-type">Шрифт · TTF</div>
+          <div class="card-title">Шрифт Ginza Heavy (для Jetour)</div>
+          <div class="card-desc">Фирменный шрифт для использования в оформлении клубных материалов.</div>
+          <div class="card-meta"><span class="tag ok">76 KB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1HZbVX316CyCCTDwh2SXV_HwKoTl94R8U/view?usp=sharing" target="_blank" style="--card-color:var(--text-muted)">
+          <div class="card-type">DOCX · Инструкция</div>
+          <div class="card-title">Ремонт ЛКП T2</div>
+          <div class="card-desc">Руководство по ремонту лакокрасочного покрытия.</div>
+          <div class="card-meta"><span class="tag">1.8 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/11sz0QF-sL_io3epMp8nmCokEx0BsFZ69/view?usp=sharing" target="_blank" style="--card-color:var(--text-muted)">
+          <div class="card-type">PDF · Мануал</div>
+          <div class="card-title">Руководство по кузовному ремонту T2 — RUS</div>
+          <div class="card-desc">Официальный мануал по кузовным работам на русском языке.</div>
+          <div class="card-meta"><span class="tag">20.8 MB</span></div>
+        </a>
+
+        <a class="card" href="https://drive.google.com/file/d/1uItkcJU77sowibF4BV7nW_TOb5TXoYVr/view?usp=sharing" target="_blank" style="--card-color:var(--text-muted)">
+          <div class="card-type">PDF · DIY</div>
+          <div class="card-title">Установка сетки в бампер своими руками</div>
+          <div class="card-meta"><span class="tag">29.5 MB</span></div>
+        </a>
+
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<footer>
+  <div>Jetour T2 MSK · База знаний клуба · <strong>2024–2026</strong></div>
+  <div id="footer-count">68 материалов</div>
+</footer>
+
+<script>
+  // Count cards
+  const cards = document.querySelectorAll('.card');
+  document.getElementById('total-count').textContent = cards.length;
+  document.getElementById('footer-count').textContent = cards.length + ' материалов';
+
+  // Expand toggle — кнопки (fallback для не-details)
+  function toggleExpand(btn) {
+    const expandable = btn.nextElementSibling;
+    if (!expandable) return;
+    const isOpen = expandable.classList.toggle('open');
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.textContent = isOpen ? 'Скрыть' : btn.dataset.label;
+    btn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  document.querySelectorAll('.expand-btn').forEach((btn) => {
+    btn.dataset.label = btn.textContent.trim();
+    if (btn.tagName === 'SUMMARY') return; // <details> сам управляет
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', () => toggleExpand(btn));
+  });
+
+  // Для <details>: меняем текст summary при открытии/закрытии
+  document.querySelectorAll('details.details-block').forEach((det) => {
+    const summary = det.querySelector('summary.expand-btn');
+    if (!summary) return;
+    det.addEventListener('toggle', () => {
+      summary.textContent = det.open ? 'Скрыть' : summary.dataset.label;
+    });
+  });
+
+  // Search
+  const searchInput = document.getElementById('search');
+  searchInput.addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    const sections = document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+      let sectionHasVisible = false;
+      const cards = section.querySelectorAll('.card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const match = !q || text.includes(q);
+        card.classList.toggle('hidden', !match);
+        if (match) sectionHasVisible = true;
+      });
+      section.classList.toggle('section-hidden', !sectionHasVisible && !!q);
+    });
+  });
+
+  // Sidebar active state
+  const sidebarItems = document.querySelectorAll('.sidebar-item');
+  const sectionEls = document.querySelectorAll('.section');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        sidebarItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sectionEls.forEach(s => observer.observe(s));
+
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+
+
+
+</body></html>
